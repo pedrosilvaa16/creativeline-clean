@@ -20,19 +20,19 @@ const FooterV4 = ({ sectionClass }: DataType) => {
                             <div className="col-lg-6 footer-item about pr-120 pr-md-15 pr-xs-15 pr-md-15 pr-xs-15">
                                 <div className="top">
                                     <Image
-                                      className="regular-img"
-                                      src={logoLight}
-                                      alt="Logo Light"
-                                      width={140}
-                                      height={40}
+                                        className="regular-img"
+                                        src={logoLight}
+                                        alt="Logo Light"
+                                        width={140}
+                                        height={40}
                                     />
-                                    <Image 
-                                      className="light-img"
+                                    <Image
+                                        className="light-img"
                                         src={logo}
                                         alt="Image Not Found"
                                         width={140}
                                         height={40}
-                                      />
+                                    />
                                 </div>
                                 <ul className="address-list">
                                     <li>
@@ -68,7 +68,7 @@ const FooterV4 = ({ sectionClass }: DataType) => {
                                     <li><Link href="/faq">FAQS</Link></li>
                                     <li><Link href="/services">Services</Link></li>
                                     <li><Link href="/about-us">Term & Conditions</Link></li>
-                                    <li><Link href="/about-us">Privacy Policy</Link></li>
+                                    <li><Link href="/privacy-policy">Privacy Policy</Link></li>
                                     <li><Link href="/about-us">Careers</Link></li>
                                     <li><Link href="/contact-us">Help Desk</Link></li>
                                 </ul>
@@ -87,7 +87,7 @@ const FooterV4 = ({ sectionClass }: DataType) => {
                             </div>
                             <div className="col-lg-6 text-end">
                                 <p>
-                                    Copyright &copy; {(new Date().getFullYear())} Dixor. All Rights Reserved
+                                    Copyright &copy; {(new Date().getFullYear())} Creative Line. All Rights Reserved
                                 </p>
                             </div>
                         </div>

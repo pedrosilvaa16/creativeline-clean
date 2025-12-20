@@ -126,7 +126,7 @@ export default function MainMenu({
         <Link href="/blog">blog</Link>
       </li>
       <li>
-        <Link href="/contact">Contact</Link>
+        <Link href="/contact-us">Contact</Link>
       </li>
     </ul>
   );

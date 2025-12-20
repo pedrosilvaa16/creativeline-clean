@@ -1,114 +1,157 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import team1Thumb from "@/assets/img/team/9.jpg"
-import BlogPostComments from './BlogPostComments';
-import BlogCommentForm from './BlogCommentForm';
-import handleSmoothScroll from '../utilities/handleSmoothScroll';
-import SocialShareV3 from '../social/SocialShareV3';
-import BlogV3Data from "@/assets/jsonData/blog/BlogV3Data.json"
+import Image from "next/image";
+import Link from "next/link";
+import team1Thumb from "@/assets/img/team/9.jpg";
+import BlogPostComments from "./BlogPostComments";
+import BlogCommentForm from "./BlogCommentForm";
+import handleSmoothScroll from "../utilities/handleSmoothScroll";
+import SocialShareV3 from "../social/SocialShareV3";
 
-interface DataType {
-    id: number;
-    date: string;
-    dateIcon: string;
-    thumbFull: string;
-    author: string;
+type Category = {
+    name: string;
+    slug: string;
+    uri?: string;
+};
+
+interface BlogSingleData {
+    id: string;
+    title: string;
+    date?: string;
+    modified?: string;
+    excerpt?: string;
+    author?: string;
+    featuredImageUrl?: string;
+    featuredImageAlt?: string;
+    contentHtml?: string;
+    categories?: Category[];
+    tags?: { name: string; slug: string; }[];
+    authorAvatarUrl?: string;
+    authorBio?: string;
 }
 
 interface BlogSingleProps {
-    blogInfo: DataType;
-    totalBlogs: number;
+    blogInfo: BlogSingleData;
     sectionClass?: string;
+    previousPost?: { slug: string; title: string } | null;
+    nextPost?: { slug: string; title: string } | null;
 }
 
-const BlogSingleContent = ({ blogInfo, totalBlogs, sectionClass }: BlogSingleProps) => {
-    const { id, date, dateIcon, thumbFull, author } = blogInfo || {};
+const BlogSingleContent = ({
+    blogInfo,
+    sectionClass,
+    previousPost,
+    nextPost,
+}: BlogSingleProps) => {
+    const { title, date, featuredImageUrl, author, contentHtml, categories } =
+        blogInfo || {};
 
-    // Blogs Navigation 
-    const currentId = id ? parseInt(id.toString(), 10) : 1;
-
-    // Calculate the previous and next IDs dynamically
-    const previousId = currentId === 1 ? totalBlogs : currentId - 1;
-    const nextId = currentId === totalBlogs ? 1 : currentId + 1;
-
-    // Get the previous and next project titles
-    const previousBlog = BlogV3Data.find((blog) => blog.id === previousId);
-    const nextBlog = BlogV3Data.find((blog) => blog.id === nextId);
-
-    // Get the first two words of the project title
-    const getFirstTwoWords = (text?: string) => text?.split(' ').slice(0, 2).join(' ') || "No Title";
+    const firstTwoWords = (text?: string) =>
+        text?.split(" ").slice(0, 2).join(" ") || "No title";
 
     return (
-        <>
-            <div className={`blog-area single full-blog full-blog ${sectionClass ? sectionClass : ""}`}>
+        <div
+            className={`blog-area single full-blog ${sectionClass ? sectionClass : ""
+                }`}
+        >
+            <div className="blog-content-white-bg">
                 <div className="container">
                     <div className="blog-items">
                         <div className="row">
                             <div className="blog-content wow fadeInUp col-lg-10 offset-lg-1 col-md-12">
-
                                 {/* blog Single Post */}
-                                <div className="blog-style-one item">
+                                <article className="blog-style-one item" itemScope itemType="https://schema.org/Article">
                                     <div className="blog-item-box">
-                                        <div className="thumb">
-                                            <Image src={`/assets/img/blog/${thumbFull}`} width={1075} height={546} alt="Thumb" />
-                                        </div>
-                                        <div className="info">
-                                            <div className="meta">
-                                                <ul>
-                                                    <li>
-                                                        <Link href="#"><i className="fas fa-user-circle" /> {author}</Link>
-                                                    </li>
-                                                    <li>
-                                                        <Link href="#"><i className={dateIcon}></i> {date}</Link>
-                                                    </li>
-                                                </ul>
+                                        {featuredImageUrl && (
+                                            <div className="thumb mb-4">
+                                                <div className="ratio ratio-21x9 position-relative rounded-3 overflow-hidden">
+                                                    <Image
+                                                        src={featuredImageUrl}
+                                                        alt={blogInfo.featuredImageAlt || title || 'Blog post image'}
+                                                        fill
+                                                        sizes="(max-width: 1200px) 100vw, 1200px"
+                                                        className="object-fit-cover d-block"
+                                                        priority
+                                                    />
+                                                </div>
                                             </div>
-                                            <p>
-                                                Give lady of they such they sure it. Me contained explained my education. Vulgar as hearts by garret. Perceived determine departure explained no forfeited he something an. Contrasted dissimilar get joy you instrument out reasonably. Again keeps at no meant stuff. To perpetual do existence northward as difficult preserved daughters. Continued at up to zealously necessary breakfast. Surrounded sir motionless she end literature. Gay direction neglected but supported yet her.
-                                            </p>
-                                            <p>
-                                                New had happen unable uneasy. Drawings can followed improved out sociable not. Earnestly so do instantly pretended. See general few civilly amiable pleased account carried. Excellence projecting is devonshire dispatched remarkably on estimating. Side in so life past. Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse. Deal say over you age from. Comparison new ham melancholy son themselves.
-                                            </p>
-                                            <blockquote>
-                                                Celebrated share of first to worse. Weddings and any opinions suitable smallest nay. Houses or months settle remove ladies appear. Engrossed suffering supposing he recommend do eagerness.
-                                            </blockquote>
-                                            <p>
-                                                Drawings can followed improved out sociable not. Earnestly so do instantly pretended. See general few civilly amiable pleased account carried. Excellence projecting is devonshire dispatched remarkably on estimating. Side in so life past. Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse. Deal say over you age from. Comparison new ham melancholy son themselves.
-                                            </p>
-                                            <h3>Conduct replied off led whether?</h3>
-                                            <ul>
-                                                <li>Pretty merits waited six</li>
-                                                <li>General few civilly amiable pleased account carried.</li>
-                                                <li>Continue indulged speaking</li>
-                                                <li>Narrow formal length my highly</li>
-                                                <li>Occasional pianoforte alteration unaffected impossible</li>
-                                            </ul>
-                                            <p>
-                                                Surrounded to me occasional pianoforte alteration unaffected impossible ye. For saw half than cold. Pretty merits waited six talked pulled you. Conduct replied off led whether any shortly why arrived adapted. Numerous ladyship so raillery humoured goodness received an. So narrow formal length my highly longer afford oh. Tall neat he make or at dull ye. Lorem ipsum dolor, sit amet consectetur adipisicing, elit. Iure, laudantium, tempore. Autem dolore repellat, omnis quam? Quasi sint laudantium repellendus unde a totam perferendis commodi cum est iusto? Minima, laborum.
-                                            </p>
+                                        )}
+
+                                        <div className="blog-reading-wrapper">
+                                            <div className="info blog-reading">
+                                                <div className="meta">
+                                                    <ul>
+                                                        {author && (
+                                                            <li>
+                                                                <Link href="#" onClick={handleSmoothScroll}>
+                                                                    <i className="fas fa-user-circle" /> {author}
+                                                                </Link>
+                                                            </li>
+                                                        )}
+                                                        {date && (
+                                                            <li>
+                                                                <time dateTime={new Date(date).toISOString()}>
+                                                                    <i className="far fa-calendar-alt" /> {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                                                                </time>
+                                                            </li>
+                                                        )}
+                                                    </ul>
+                                                </div>
+
+                                                <h1 className="post-title blog-reading-title">{title}</h1>
+
+                                                {contentHtml && (
+                                                    <div
+                                                        className="post-content blog-reading-content"
+                                                        dangerouslySetInnerHTML={{ __html: contentHtml }}
+                                                    />
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                </article>
+
 
                                 {/* Post Author */}
                                 <div className="post-author">
                                     <div className="thumb">
-                                        <Image src={team1Thumb} alt="Thumb" />
+                                        <Image
+                                            src={blogInfo.authorAvatarUrl || team1Thumb}
+                                            alt={author || "Author"}
+                                            width={80}
+                                            height={80}
+                                            className="rounded-circle"
+                                        />
                                     </div>
                                     <div className="info">
-                                        <h4><Link href="#" onClick={handleSmoothScroll}>Md Sohag</Link></h4>
+                                        <h4>
+                                            <Link href="#" onClick={handleSmoothScroll}>
+                                                {author || "Author"}
+                                            </Link>
+                                        </h4>
                                         <p>
-                                            Grursus mal suada faci lisis Lorem ipsum dolarorit more ametion consectetur elit. Vesti at bulum nec at odio aea the dumm ipsumm ipsum that dolocons rsus mal suada and fadolorit to the consectetur elit. All the Lorem Ipsum generators on the Internet tend.
+                                            {blogInfo.authorBio ||
+                                                "Grursus mal suada faci lisis Lorem ipsum dolarorit more ametion consectetur elit. Vesti at bulum nec at odio aea the dumm ipsumm ipsum that dolocons rsus mal suada and fadolorit to the consectetur elit."}
                                         </p>
                                     </div>
                                 </div>
 
-                                {/* Post Tags Share */}
+
+                                {/* Post Tags / Categorias + Social Share */}
                                 <div className="post-tags share">
                                     <div className="tags">
-                                        <h4>Tags: </h4>
-                                        <Link href="#" onClick={handleSmoothScroll}>Algorithm</Link>
-                                        <Link href="#" onClick={handleSmoothScroll}>Data science</Link>
+                                        <h4>Categories: </h4>
+                                        {categories && categories.length > 0 ? (
+                                            categories.map((cat) => (
+                                                <Link
+                                                    key={cat.slug}
+                                                    href={cat.uri || "#"}
+                                                    onClick={handleSmoothScroll}
+                                                >
+                                                    {cat.name}
+                                                </Link>
+                                            ))
+                                        ) : (
+                                            <span>No categories</span>
+                                        )}
                                     </div>
                                     <div className="social">
                                         <h4>Share:</h4>
@@ -118,44 +161,44 @@ const BlogSingleContent = ({ blogInfo, totalBlogs, sectionClass }: BlogSinglePro
                                     </div>
                                 </div>
 
-                                {/* Post Pagination */}
-                                <div className="post-pagi-area">
-                                    <div className="post-previous">
-                                        <Link href={`/blog-single/${previousId}`}>
-                                            <div className="icon"><i className="fas fa-angle-double-left"></i></div>
-                                            <div className="nav-title"> Previous Post <h5>{getFirstTwoWords(previousBlog?.title)}</h5></div>
-                                        </Link>
-                                    </div>
-                                    <div className="post-next">
-                                        <Link href={`/blog-single/${nextId}`}>
-                                            <div className="nav-title">Next Post <h5>{getFirstTwoWords(nextBlog?.title)}</h5></div>
-                                            <div className="icon"><i className="fas fa-angle-double-right"></i></div>
-                                        </Link>
-                                    </div>
-                                </div>
 
-                                {/* Start Blog Comment */}
-                                <div className="blog-comments">
-                                    <div className="comments-area">
-                                        <div className="comments-title">
-                                            <h3>3 Comments On “Providing Top Quality Cleaning Related Services Charms.”</h3>
-                                            <BlogPostComments />
+                                {/* Post Pagination (opcional – só mostra se houver previous/next) */}
+                                {(previousPost || nextPost) && (
+                                    <div className="post-pagi-area">
+                                        <div className="post-previous">
+                                            {previousPost && (
+                                                <Link href={`/blog/${previousPost.slug}`}>
+                                                    <div className="icon">
+                                                        <i className="fas fa-angle-double-left"></i>
+                                                    </div>
+                                                    <div className="nav-title">
+                                                        Previous Post
+                                                        <h5>{firstTwoWords(previousPost.title)}</h5>
+                                                    </div>
+                                                </Link>
+                                            )}
                                         </div>
-                                        <div className="comments-form">
-                                            <div className="title">
-                                                <h3>Leave a comments</h3>
-                                            </div>
-                                            <BlogCommentForm />
+                                        <div className="post-next">
+                                            {nextPost && (
+                                                <Link href={`/blog/${nextPost.slug}`}>
+                                                    <div className="nav-title">
+                                                        Next Post
+                                                        <h5>{firstTwoWords(nextPost.title)}</h5>
+                                                    </div>
+                                                    <div className="icon">
+                                                        <i className="fas fa-angle-double-right"></i>
+                                                    </div>
+                                                </Link>
+                                            )}
                                         </div>
                                     </div>
-                                </div>
-
+                                )}
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </>
+            </div >
+        </div >
     );
 };
 

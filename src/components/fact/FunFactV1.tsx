@@ -1,12 +1,15 @@
 "use client";
 import FactV1Data from '@/assets/jsonData/fact/FactV1Data.json'
-import SingleFactV1 from './SingleFactV1';
+import SingleFactV1, { type FactItem } from './SingleFactV1';
 
 interface DataType {
-    sectionClass?: string
+    sectionClass?: string;
+    data?: FactItem[];
 }
 
-const FunFactV1 = ({ sectionClass }: DataType) => {
+const FunFactV1 = ({ sectionClass, data }: DataType) => {
+    const facts = data ?? FactV1Data;
+
     return (
         <>
             <div className={`fun-factor-circle-area ${sectionClass ? sectionClass : ""}`}>
@@ -14,7 +17,7 @@ const FunFactV1 = ({ sectionClass }: DataType) => {
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="fun-fact-circle-lists">
-                                {FactV1Data.map(fact =>
+                                {facts.map(fact =>
                                     <SingleFactV1 fact={fact} key={fact.id} />
                                 )}
                             </div>

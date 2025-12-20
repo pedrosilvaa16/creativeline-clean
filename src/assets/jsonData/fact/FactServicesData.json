@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "animation": "fadeInDown",
+        "count": "Global Clients",
+        "label": "Across Multiple Industries",
+        "duration": "0"
+    },
+    {
+        "id": 2,
+        "animation": "fadeInUp",
+        "count": "Strategic Focus",
+        "label": "Design, Branding & Growth",
+        "duration": "0.5s"
+    },
+    {
+        "id": 3,
+        "animation": "fadeInDown",
+        "count": "Long-Term Partnerships",
+        "label": "Not One-Off Projects",
+        "duration": "0"
+    },
+    {
+        "id": 4,
+        "animation": "fadeInUp",
+        "count": "Results Driven",
+        "label": "Strategy Before Execution",
+        "duration": "0.5s"
+    }
+]

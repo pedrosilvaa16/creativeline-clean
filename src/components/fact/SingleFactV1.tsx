@@ -1,22 +1,30 @@
 import Counter from "../counter/Counter";
 
-interface DataType {
-    count: number;
-    suffix: string;
+export type FactItem = {
+    id: number;
+    count: number | string;
+    suffix?: string;
     label: string;
     duration: string;
-    animation: string
-}
+    animation: string;
+};
 
-const SingleFactV1 = ({ fact }: { fact: DataType }) => {
-    const { count, suffix, label, duration, animation } = fact
+const SingleFactV1 = ({ fact }: { fact: FactItem }) => {
+    const { count, suffix, label, duration, animation } = fact;
+    const isNumeric = typeof count === "number";
 
     return (
         <>
             <div className={`fun-fact wow ${animation}`} data-wow-duration={duration}>
                 <div className="counter">
-                    <div className="timer"><Counter end={count} /></div>
-                    <div className="operator">{suffix}</div>
+                    {isNumeric ? (
+                        <>
+                            <div className="timer"><Counter end={count} /></div>
+                            {suffix ? <div className="operator">{suffix}</div> : null}
+                        </>
+                    ) : (
+                        <div className="timer">{count}</div>
+                    )}
                 </div>
                 <span className="medium">{label}</span>
             </div>

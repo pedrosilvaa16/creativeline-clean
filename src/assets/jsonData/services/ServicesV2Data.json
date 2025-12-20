@@ -3,30 +3,42 @@
         "id": 1,
         "activeClass": "active",
         "icon": "17.png",
-        "subTitle": "Connection",
-        "title": "Perfect UI/UX Designing",
-        "text": "Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse. Deal say over you age from. Comparison new.",
-        "listData": ["Information architecture", "Digital Designer", "Interaction design"],
+        "subTitle": "CONNECTION",
+        "title": "PERFECT UI/UX DESIGNING",
+        "text": "We design digital experiences that feel effortless—clear structure, intuitive navigation, and interfaces that guide users to action. Every screen is built for usability, accessibility, and conversion.",
+        "listData": [
+            "Information architecture & user flows",
+            "UI design systems & prototyping",
+            "Interaction design & usability testing"
+        ],
         "illustration": "2.png"
     },
     {
         "id": 2,
         "activeClass": "",
         "icon": "18.png",
-        "subTitle": "Collaboration",
-        "title": "Social Media Marketing",
-        "text": "Regular indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse. Deal say over you age from. Comparison new.",
-        "listData": ["Content marketing", "Affiliate marketing", "Search engine optimization"],
+        "subTitle": "COLLABORATION",
+        "title": "SOCIAL MEDIA MARKETING",
+        "text": "We turn social channels into consistent growth engines with strategy, content, and performance-led campaigns. From planning to reporting, we focus on results you can measure.",
+        "listData": [
+            "Content strategy & monthly planning",
+            "Community management & paid ads",
+            "Analytics, insights & optimization"
+        ],
         "illustration": "3.png"
     },
     {
         "id": 3,
         "activeClass": "",
         "icon": "19.png",
-        "subTitle": "Innovations",
-        "title": "Branding & Stationery",
-        "text": "Continue indulged speaking the was out horrible for domestic position. Seeing rather her you not esteem men settle genius excuse. Deal say over you age from. Comparison new.",
-        "listData": ["Product branding", "Retail branding", "Service branding"],
+        "subTitle": "INNOVATIONS",
+        "title": "BRANDING & STATIONERY",
+        "text": "We craft brand identities that look premium and stay consistent everywhere—from your logo to your printed materials. A brand that’s recognizable, trusted, and built to scale.",
+        "listData": [
+            "Brand strategy & visual identity",
+            "Logo, typography & brand guidelines",
+            "Business cards, stationery & templates"
+        ],
         "illustration": "4.png"
     }
 ]
